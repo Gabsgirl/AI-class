@@ -1,0 +1,158 @@
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #1a1a1a; /* Dark, neutral background */
+  color: #eee;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+
+/* Lyrics container */
+.lyrics {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 40px 30px;
+  background: rgba(30, 30, 30, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: left; /* Left-align lyrics */
+}
+
+.lyrics h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #ff69b4;
+  text-align: left;
+}
+
+/* Lyrics paragraphs */
+.lyrics p {
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+  color: #eee;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #555; /* separates each paragraph */
+}
+
+/* Chorus and section labels */
+.lyrics p strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+/* Tooltip Glossary */
+.tooltip {
+  position: relative;
+  cursor: help;
+  color: #ff69b4; /* pink highlight for glossary words */
+  font-weight: 600;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: max-content;
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px 12px;
+  position: absolute;
+  z-index: 10;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Fixed Audio Player */
+.fixed-audio {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.05); /* subtle transparent bg */
+  padding: 12px 22px;
+  border-radius: 50px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin: 50px 0 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Nav Bar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  background: #111;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 50px;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #fdfdfd;
+  font-weight: bold;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+nav a:hover {
+  color: hotpink;
+  text-shadow: 0 0 8px rgba(255, 105, 180, 0.8);
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: #ff4fc3;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
