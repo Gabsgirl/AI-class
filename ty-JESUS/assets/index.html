@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen Gabs - Official Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply the Inter font globally */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Light pink background */
+            color: #111827; /* Dark text for contrast */
+        }
+
+        /* Custom styles for the sliding banners */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .announcement-container {
+            position: relative;
+            width: 100%;
+            height: 15vh;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .slider-image, .announcement-content {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex; /* For announcement content */
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .slider-image.active, .announcement-content.active {
+            display: flex;
+            opacity: 1;
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .slider-dot.active {
+            background-color: #ffffff;
+        }
+
+        /* Custom styles for the music player, tour cards, and merch cards */
+        .music-player-container, .tour-card, .merch-card {
+            background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%);
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        audio {
+            width: 100%;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        /* New styles for the detailed countdown timer */
+        .countdown-container {
+            background-image: url('http://googleusercontent.com/image_generation_content/52');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            color: white; /* White text for contrast against the background */
+            position: relative;
+            z-index: 1;
+        }
+
+        .countdown-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(153, 125, 144, 0.932); /* Semi-transparent overlay for better text readability */
+            border-radius: 1rem;
+            z-index: -1;
+        }
+
+        .countdown-heading {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .countdown-timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #f385a6dc; /* Light pink for the numbers */
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .countdown-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            font-weight: normal;
+            margin-top: 0.5rem;
+            color: #cbb1e7; /* Purple shade for labels */
+        }
+        
+        
+        
+        /* NEW STYLES FOR NEWSLETTER */
+        .newsletter-container {
+            background: linear-gradient(135deg, #fce7f3 0%, #fae8ff 100%);
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .newsletter-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.75rem;
+            border-radius: 9999px;
+            border: 1px solid #d1d5db;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .newsletter-input:focus {
+            border-color: #ec4899; /* pink-500 */
+        }
+        .newsletter-button {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.75rem;
+            border-radius: 9999px;
+            background-color: #ec4899;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .newsletter-button:hover {
+            background-color: #d83d8a;
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-900 min-h-screen flex flex-col">
+
+   <nav class="sticky top-0 z-50 bg-white bg-opacity-90 backdrop-filter backdrop-blur-lg shadow-lg">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <a href="#" class="flex items-center space-x-2">
+            <img src="/ty-JESUS/images/logo.png" alt="Queen Gabs Logo">
+        </a>
+
+        <div class="hidden md:flex space-x-6">
+            <a href="#" class="hover:text-pink-500 transition-colors duration-300">Home</a>
+            <a href="#discography" class="hover:text-pink-500 transition-colors duration-300">Music</a>
+            <a href="#tour" class="hover:text-pink-500 transition-colors duration-300">Tour</a>
+            <a href="#merch" class="hover:text-pink-500 transition-colors duration-300">Merch</a>
+            <a href="#tickets" class="hover:text-pink-500 transition-colors duration-300">Tickets</a>
+            <a href="#newsletter" class="hover:text-pink-500 transition-colors duration-300">Sign Up</a>
+        </div>
+
+        <button id="mobile-menu-button" class="md:hidden text-gray-900 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white py-2">
+        <a href="#" class="block px-4 py-2 hover:bg-pink-100 transition-colors duration-300">Home</a>
+        <a href="#music" class="block px-4 py-2 hover:bg-pink-100 transition-colors duration-300">Music</a>
+        <a href="#tour" class="block px-4 py-2 hover:bg-pink-100 transition-colors duration-300">Tour</a>
+        <a href="#merch" class="block px-4 py-2 hover:bg-pink-100 transition-colors duration-300">Merch</a>
+        <a href="#tickets" class="block px-4 py-2 hover:bg-pink-100 transition-colors duration-300">Tickets</a>
+        <a href="#newsletter" class="block px-4 py-2 bg-pink-500 text-white font-bold text-center">Sign Up</a>
+    </div>
+</nav>
+
+
+    <section class="container mx-auto px-4 py-4">
+        <div class="announcement-container bg-pink-500 text-white p-4">
+            <p class="announcement-content active">New single "Throne Check" out now!</p>
+            <p class="announcement-content">Tickets for the LA show are almost sold out!</p>
+            <p class="announcement-content">Exclusive merch bundle available for a limited time!</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        <section class="mb-12">
+            <div class="slider-container">
+                <img src="/ty-JESUS/images/1.png" class="slider-image active" alt="Slide 1">
+                <img src="/ty-JESUS/images/2.png" class="slider-image" alt="Slide 2">
+                <img src="/ty-JESUS/images/4.png" class="slider-image" alt="Slide 3">
+
+                <div class="slider-dots">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                    <div class="slider-dot" data-index="2"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="discography" class="max-w-6xl mx-auto mb-12">
+            <h2 class="text-4xl font-bold mb-8 text-center text-pink-500">Discography</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <div class="merch-card p-4 text-center cursor-pointer song-card" data-song="throne-check">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <img src="/ty-JESUS/images/album.cover.png" alt="Throne Check Album" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-lg font-semibold">Throne Check</p>
+                </div>
+                <div class="merch-card p-4 text-center cursor-pointer song-card" data-song="track-2">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <img src="/ty-JESUS/images/a.png" alt="Track 2 Album" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-lg font-semibold">Queenpin Energy</p>
+                </div>
+                 <div class="merch-card p-4 text-center cursor-pointer song-card" data-song="track-3">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <img src="/ty-JESUS/images/b.png" alt="Track 3 Album" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-lg font-semibold">No Throne For You</p>
+                </div>
+                <div class="merch-card p-4 text-center cursor-pointer song-card" data-song="track-4">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <img src="/ty-JESUS/images/c.png" alt="Track 4 Album" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-lg font-semibold">Majesty Mode</p>
+                </div>
+                <div class="merch-card p-4 text-center cursor-pointer song-card" data-song="track-5">
+                    <div class="rounded-xl overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <img src="/ty-JESUS/images/d.png" alt="Track 5 Album" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-lg font-semibold">Crown Me Twice</p>
+                </div>
+            </div>
+        </section>
+<section id="music" class="max-w-6xl mx-auto mb-12">
+    <div class="music-player-container p-8">
+        <h2 id="song-title-display" class="text-4xl font-bold mb-6 text-center text-pink-500">Listen to Throne Check</h2>
+        <div class="music-and-lyrics-container">
+            <div class="music-player-content flex flex-col items-center mb-8 md:mb-0">
+                <div class="w-64 h-64 rounded-xl overflow-hidden shadow-2xl mb-6">
+                    <img id="album-cover-display" src="/ty-JESUS/images/album.cover.png" alt="Album Cover" class="w-full h-full object-cover">
+                </div>
+                <div class="text-center mb-6">
+                    <p id="song-artist-display" class="text-lg text-gray-500">Queen Gabs</p>
+                </div>
+                <audio id="audio-player" controls class="w-full mb-6">
+                    <source id="audio-source" src="/ty-JESUS/assets/Queen-Gabs.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <a id="download-link" href="/ty-JESUS/assets/Queen-Gabs.mp3" download="Queen_Gabs_Song_Title.mp3" class="inline-block px-8 py-3 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white shadow-lg transform hover:scale-105">
+                    Download Album
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</section>
+        
+        <section class="countdown-container mb-12">
+            <h2 class="countdown-heading">Countdown to the First Show!</h2>
+            <div id="countdown-timer" class="countdown-timer-display">
+                <div class="countdown-unit">
+                    <span id="countdown-days"></span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-hours"></span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-minutes"></span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-unit">
+                    <span id="countdown-seconds"></span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="tour" class="mb-12">
+            <h2 class="text-4xl font-bold mb-8 text-center text-pink-500">Upcoming Tour Dates</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="tour-card text-center">
+                    <img src="/ty-JESUS/images/show1.png" alt="New York City Skyline" class="rounded-t-xl mb-4">
+                    <div class="p-6">
+                        <p class="text-2xl font-bold mb-2">October 25, 2025</p>
+                        <p class="text-lg font-semibold text-gray-700">New York, NY</p>
+                        <p class="text-gray-500 mb-4">Madison Square Garden</p>
+                        <a href="#tickets" class="inline-block px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Get Tickets</a>
+                    </div>
+                </div>
+                <div class="tour-card text-center">
+                    <img src="/ty-JESUS/images/show2.png" alt="Los Angeles Sunset" class="rounded-t-xl mb-4">
+                    <div class="p-6">
+                        <p class="text-2xl font-bold mb-2">November 10, 2025</p>
+                        <p class="text-lg font-semibold text-gray-700">Los Angeles, CA</p>
+                        <p class="text-gray-500 mb-4">Greek Theatre</p>
+                        <a href="#tickets" class="inline-block px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Get Tickets</a>
+                    </div>
+                </div>
+                <div class="tour-card text-center">
+                    <img src="/ty-JESUS/images/show3.png" alt="London Big Ben" class="rounded-t-xl mb-4">
+                    <div class="p-6">
+                        <p class="text-2xl font-bold mb-2">November 28, 2025</p>
+                        <p class="text-lg font-semibold text-gray-700">London, UK</p>
+                        <p class="text-gray-500 mb-4">O2 Arena</p>
+                        <a href="#tickets" class="inline-block px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Get Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+
+        <div id="show-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden flex items-center justify-center z-50 transition-opacity duration-300">
+            <div class="bg-white p-8 rounded-lg shadow-xl max-w-lg w-full relative transform transition-all duration-300 scale-95 opacity-0">
+                <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <h3 id="modal-city" class="text-3xl font-bold text-pink-500 mb-2"></h3>
+                <p id="modal-venue" class="text-lg text-gray-600 mb-1"></p>
+                <p id="modal-date" class="text-lg text-gray-600 mb-4"></p>
+                <a id="modal-link" href="#" target="_blank" class="block w-full text-center bg-pink-500 text-white font-bold py-3 px-6 rounded-full hover:bg-pink-600 transition-colors duration-300">
+                    Get Your Tickets
+                </a>
+            </div>
+        </div>
+
+        <div id="show-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden flex items-center justify-center z-50 transition-opacity duration-300">
+            <div class="bg-white p-8 rounded-lg shadow-xl max-w-lg w-full relative transform transition-all duration-300 scale-95 opacity-0">
+                <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <h3 id="modal-city" class="text-3xl font-bold text-purple-700 mb-2"></h3>
+                <p id="modal-venue" class="text-lg text-gray-600 mb-1"></p>
+                <p id="modal-date" class="text-lg text-gray-600 mb-4"></p>
+                <a id="modal-link" href="#" target="_blank" class="block w-full text-center bg-pink-500 text-white font-bold py-3 px-6 rounded-full hover:bg-pink-600 transition-colors duration-300">
+                    Get Your Tickets
+                </a>
+            </div>
+        </div>
+
+        <section id="newsletter" class="mb-12">
+            <div class="newsletter-container">
+                <h2 class="text-4xl font-bold mb-4 text-pink-500">Stay Updated</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Join the royal court and get exclusive news on new music, tour dates, and merch drops.
+                </p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" id="email-input" name="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-button">
+                        Sign Up
+                    </button>
+                    <p id="newsletter-message" class="text-pink-600 font-semibold hidden">
+                        Thank you for signing up!
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <section id="merch" class="mb-12">
+            <h2 class="text-4xl font-bold mb-8 text-center text-pink-500">Merch Line</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="merch-card p-4 text-center">
+                    <div class="rounded-xl overflow-hidden mb-4">
+                        <img src="/ty-JESUS/images/1.svg" alt="Merch T-shirt" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-xl font-semibold">"Gabs" T-shirt</p>
+                    <p class="text-gray-500 mb-4">$25.00</p>
+                    <a href="#" class="inline-block w-full px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Add to Cart</a>
+                </div>
+                <div class="merch-card p-4 text-center">
+                    <div class="rounded-xl overflow-hidden mb-4">
+                        <img src="/ty-JESUS/images/2.svg" alt="Merch Hoodie" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-xl font-semibold">Queen Gabs Hoodie</p>
+                    <p class="text-gray-500 mb-4">$45.00</p>
+                    <a href="#" class="inline-block w-full px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Add to Cart</a>
+                </div>
+                <div class="merch-card p-4 text-center">
+                    <div class="rounded-xl overflow-hidden mb-4">
+                        <img src="/ty-JESUS/images/3.svg" alt="Merch Crew Neck" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-xl font-semibold">"Royalty" Beanie</p>
+                    <p class="text-gray-500 mb-4">$15.00</p>
+                    <a href="#" class="inline-block w-full px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Add to Cart</a>
+                </div>
+                <div class="merch-card p-4 text-center">
+                    <div class="rounded-xl overflow-hidden mb-4">
+                        <img src="/ty-JESUS/images/4.svg" alt="Queen Gabs Onesie" class="w-full h-auto object-cover">
+                    </div>
+                    <p class="text-xl font-semibold">Queen Gabs Onesie</p>
+                    <p class="text-gray-500 mb-4">$10.00</p>
+                    <a href="#" class="inline-block w-full px-6 py-2 bg-pink-500 hover:bg-pink-600 transition-colors duration-300 rounded-full font-bold text-white">Add to Cart</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white bg-opacity-90 backdrop-filter backdrop-blur-lg py-6 mt-12">
+        <div class="container mx-auto px-4 text-center text-gray-500">
+            <p>&copy; 2025 Queen Gabs. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Get elements for mobile menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Toggle mobile menu on button click
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Main Sliding Banner Logic
+        const sliderImages = document.querySelectorAll('.slider-image');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Function to show a specific slide
+        function showSlide(index) {
+            // Hide all images and deactivate all dots
+            sliderImages.forEach(img => img.classList.remove('active'));
+            sliderDots.forEach(dot => dot.classList.remove('active'));
+
+            // Show the selected image and activate the corresponding dot
+            sliderImages[index].classList.add('active');
+            sliderDots[index].classList.add('active');
+        }
+
+        // Function to move to the next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % sliderImages.length;
+            showSlide(currentSlide);
+        }
+
+        // Add click listeners to the dots
+        sliderDots.forEach(dot => {
+            dot.addEventListener('click', (event) => {
+                // Stop the auto-slide and show the clicked slide
+                clearInterval(slideInterval);
+                const dotIndex = event.target.dataset.index;
+                currentSlide = parseInt(dotIndex);
+                showSlide(currentSlide);
+                // Restart the auto-slide after a delay
+                startMainSlideShow();
+            });
+        });
+
+        // Function to start the automatic slideshow
+        function startMainSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000); // Change image every 5 seconds
+        }
+
+        // Announcement Banner Logic
+        const announcementContent = document.querySelectorAll('.announcement-content');
+        let currentAnnouncement = 0;
+
+        function nextAnnouncement() {
+            announcementContent[currentAnnouncement].classList.remove('active');
+            currentAnnouncement = (currentAnnouncement + 1) % announcementContent.length;
+            announcementContent[currentAnnouncement].classList.add('active');
+        }
+
+        // Start announcement slideshow on a shorter interval
+        setInterval(nextAnnouncement, 3000); // Change announcement every 3 seconds
+
+        // Countdown Timer Logic for the first tour date
+        const countdownDays = document.getElementById('countdown-days');
+        const countdownHours = document.getElementById('countdown-hours');
+        const countdownMinutes = document.getElementById('countdown-minutes');
+        const countdownSeconds = document.getElementById('countdown-seconds');
+        const tourDate = new Date("October 25, 2025 20:00:00").getTime(); // Set the target date and time for the show
+
+        // Update the countdown every 1 second
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = tourDate - now;
+
+            // Calculate days, hours, minutes, and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            countdownDays.innerHTML = days;
+            countdownHours.innerHTML = hours;
+            countdownMinutes.innerHTML = minutes;
+            countdownSeconds.innerHTML = seconds;
+
+            // If the countdown is finished, write some text
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown-timer').innerHTML = "This show has started!";
+            }
+        }, 1000);
+
+        // Start the main slideshow when the page loads
+        window.onload = function() {
+            startMainSlideShow();
+        };
+
+        // NEW JAVASCRIPT FOR DYNAMIC MUSIC PLAYER AND LYRICS
+        const songs = {
+            'throne-check': {
+                title: 'Throne Check',
+                artist: 'Queen Gabs',
+                audioSrc: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+                coverImg: '/ty-JESUS/images/album.cover.png',
+                downloadUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    
+                    
+            },
+            'track-2': {
+                title: 'Queenpin Energy',
+                artist: 'Queen Gabs',
+                audioSrc: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+                coverImg: '/ty-JESUS/images/a.png',
+                downloadUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+          
+            },
+            'track-3': {
+                title: 'No Throne For You',
+                artist: 'Queen Gabs',
+                audioSrc: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+                coverImg: '/ty-JESUS/images/b.png',
+                downloadUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+          
+            },
+             'track-4': {
+                title: 'Majesty Mode',
+                artist: 'Queen Gabs',
+                audioSrc: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+                coverImg: '/ty-JESUS/images/c.png',
+                downloadUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+          
+            },
+             'track-5': {
+                title: 'Crown Me Twice',
+                artist: 'Queen Gabs',
+                audioSrc: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+                coverImg: '/ty-JESUS/images/d.png',
+                downloadUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+
+            }
+        };
+
+        const songCards = document.querySelectorAll('.song-card');
+        const audioPlayer = document.getElementById('audio-player');
+        const audioSource = document.getElementById('audio-source');
+        const albumCover = document.getElementById('album-cover-display');
+        const songTitleDisplay = document.getElementById('song-title-display');
+        const songArtistDisplay = document.getElementById('song-artist-display');
+        const downloadLink = document.getElementById('download-link');
+
+        
+        // Function to load and play a song
+        function loadSong(songId) {
+            const song = songs[songId];
+            if (song) {
+                audioSource.src = song.audioSrc;
+                albumCover.src = song.coverImg;
+                songTitleDisplay.textContent = `Listen to ${song.title}`;
+                songArtistDisplay.textContent = song.artist;
+                downloadLink.href = song.downloadUrl;
+                downloadLink.download = `${song.title}.mp3`;
+                lyricsContainer.innerHTML = song.lyrics;
+
+                // Load the new song
+                audioPlayer.load();
+                audioPlayer.play();
+            }
+        }
+
+        // Add click event listeners to song cards
+        songCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const songId = card.dataset.song;
+                loadSong(songId);
+            });
+        });
+
+      
+        // Newsletter form submission
+        const newsletterForm = document.getElementById('newsletter-form');
+        const emailInput = document.getElementById('email-input');
+        const newsletterMessage = document.getElementById('newsletter-message');
+        
+        // IMPORTANT: PASTE THE WEB APP URL YOU COPIED HERE
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbytsP5XK1VLS3UftQkLpkYEpbmvHXv1iYsq8feW9m_7BIDCr0oJMn6Fl4JzojbeKqfvpg/exec'; 
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Stop the form from submitting normally
+            
+            // Get the email and create a form data object
+            const formData = new FormData(newsletterForm);
+            
+            // Show a temporary message while submitting
+            newsletterMessage.textContent = 'Submitting...';
+            newsletterMessage.classList.remove('hidden');
+
+            fetch(scriptURL, { 
+                method: 'POST', 
+                body: formData 
+            })
+            .then(response => {
+                emailInput.value = ''; // Clear the input field
+                newsletterMessage.textContent = 'Thank you for signing up!'; // Show success message
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                newsletterMessage.textContent = 'Error: Could not sign up.'; // Show error message
+            });
+            
+            // Hide the message after a few seconds
+            setTimeout(() => {
+                newsletterMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+    
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+    
+        createChat({
+            webhookUrl: 'https://queen-gabs.app.n8n.cloud/webhook/4d42b45f-8a1c-4724-916b-3f36cb9d5f9c/chat'
+        });
+
+    
+    </script>
+</body>
+</html>
